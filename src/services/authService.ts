@@ -2,13 +2,27 @@ import apiClient from '@/lib/api-client';
 
 export const AuthService = {
   login: async (credentials: any) => {
-    const { data } = await apiClient.post('/auth/login', credentials);
-    if (data.tokens?.access?.token) {
-      localStorage.setItem('token', data.tokens.access.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
-      localStorage.setItem('tenantId', data.user.orgId);
-    }
-    return data;
+    // 🚧 DEMO MODE: Bypassing the backend since Railway is down
+    console.log("Mocking login for demo mode...");
+    const mockData = {
+      user: {
+        id: "mock-admin",
+        name: "BMC Admin",
+        email: "admin@bmc.gov.in",
+        orgId: "BMC"
+      },
+      tokens: {
+        access: {
+          token: "mock-jwt-token"
+        }
+      }
+    };
+    
+    localStorage.setItem('token', mockData.tokens.access.token);
+    localStorage.setItem('user', JSON.stringify(mockData.user));
+    localStorage.setItem('tenantId', mockData.user.orgId);
+    
+    return mockData;
   },
 
   logout: async () => {
